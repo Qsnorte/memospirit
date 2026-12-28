@@ -1336,7 +1336,6 @@ transition:background .12s,border-color .12s; }
 <div id="msgViewPane" class="hidden">
 <div class="msg-subtabs" id="msgSubtabs">
 <div class="msg-subtab" data-msg-list="mine" data-i18n="message.list.mine">我的留言</div>
-<div class="msg-subtab" data-msg-list="others" data-i18n="message.list.others">今日留言</div>
 <div class="msg-subtab" data-msg-list="community" data-i18n="message.list.community">社区留言</div>
 </div>
 <div class="panel-tip" id="msgListNote"></div>
@@ -1344,10 +1343,8 @@ transition:background .12s,border-color .12s; }
 <div id="msgCommunityBar" class="hidden">
 <div class="msg-comm-row">
 <div class="btn mini" id="msRefreshBtn" data-i18n="message.community.refresh">刷新社区</div>
-<input id="msTokenInput" class="mint-amt" style="flex:1;min-width:120px" type="password" data-i18n-ph="message.community.tokenPh" placeholder="可选：GitHub 一次性 token（仅存本机）">
-<div class="btn mini" id="msTokenSaveBtn" data-i18n="message.community.tokenSave">保存 token</div>
 </div>
-<div class="panel-tip" data-i18n="message.community.tokenTip" style="margin:0 0 4px"></div>
+<div class="panel-tip" data-i18n="message.community.noLogin" style="margin:0 0 4px;color:#9ef0c8"></div>
 </div>
 <div class="panel-tip" id="msStatusTip" style="color:#ffcf8a;min-height:16px"></div>
 <div class="msg-comm-row hidden" id="msgToCommunityRow"><div class="btn mini" id="msgToCommunity" data-i18n="message.community.post">发到社区</div></div>
@@ -1430,7 +1427,7 @@ transition:background .12s,border-color .12s; }
 </div>
 </div>
 </div>
-<div class="settings-foot" data-i18n="panel.setting.foot">Memospirit 捉魂夜行 · 1.16.0 · 单机离线运行，进度保存在本机浏览器</div>
+<div class="settings-foot" data-i18n="panel.setting.foot">Memospirit 捉魂夜行 · 1.16.3 · 单机离线运行，进度保存在本机浏览器</div>
 </div>
 </div>
 <div id="coinPanel" class="overlay hidden">
@@ -2316,9 +2313,9 @@ V1212_I18N.forEach(([k,z,e,tw])=>{ I18N.zh[k]=z; I18N.en[k]=e; I18N.zhTW[k]=tw; 
 (function(){
 const V1132_I18N=[
 ['intro.skip','点击屏幕进入游戏','Tap the screen to enter','點擊螢幕進入遊戲'],
-['panel.setting.foot','Memospirit 捉魂夜行 · 1.16.0 · 单机离线运行，进度保存在本机浏览器',
-'Memospirit · 1.16.0 · Offline single-player · Data saved in this browser',
-'Memospirit 捉魂夜行 · 1.16.0 · 單機離線運行，進度保存在本機瀏覽器']
+['panel.setting.foot','Memospirit 捉魂夜行 · 1.16.3 · 单机离线运行，进度保存在本机浏览器',
+'Memospirit · 1.16.3 · Offline single-player · Data saved in this browser',
+'Memospirit 捉魂夜行 · 1.16.3 · 單機離線運行，進度保存在本機瀏覽器']
 ];
 V1132_I18N.forEach(([k,z,e,tw])=>{ I18N.zh[k]=z; I18N.en[k]=e; I18N.zhTW[k]=tw; });
 })();
@@ -2425,7 +2422,7 @@ const V1151_I18N=[
 ['message.emptyInput','先写点什么吧','Write something first','先寫點什麼吧'],
 ['message.ok','已发表','Posted','已發表'],
 ['message.tooLong','最多 200 字（标点符号也算）','200 characters max (punctuation counts)','最多 200 字（標點符號也算）'],
-['message.offline','单机离线运行：我的留言保存在本机；今日留言含我的留言，他人留言需联网同步，当前没有他人数据','Offline: your messages are saved locally; today\'s messages include yours, others require online sync and are currently unavailable','單機離線運行：我的留言保存在本機；今日留言含我的留言，他人留言需連線同步，目前沒有他人資料'],
+['message.offline','单机离线运行：我的留言保存在本机；社区留言需联网查看，当前没有社区数据','Offline: your messages are saved locally; community messages need a connection and are currently unavailable','單機離線運行：我的留言保存在本機；社群留言需連線查看，目前沒有社群資料'],
 ['message.choose','请选择「查看留言」或「发表留言」','Choose Read messages or Write a message','請選擇「查看留言」或「發表留言」'],
 ['message.festReward','节日关键词命中，奖励 +100 铜币！','Festival keyword matched — +100 Copper!','節日關鍵詞命中，獎勵 +100 銅幣！'],
 ];
@@ -2461,21 +2458,22 @@ const V1160_I18N = [
 ['coin.mint.swap.notDivisible','源币数量须为 {n} 的整数倍','Amount must be a multiple of {n}','源幣數量須為 {n} 的整數倍'],
 ['coin.mint.swap.noSource','{name} 余额不足','Not enough {name}','{name} 餘額不足'],
 ['message.list.community','社区留言','Community','社群留言'],
-['message.community.note','社区留言按时间倒序显示所有历史真实公开留言','All real public community messages, newest first','社群留言依時間倒序顯示所有歷史真實公開留言'],
+['message.community.note','社区留言按时间倒序，无需登录即可匿名查看全部历史真实公开留言','All real public community messages, newest first — browse anonymously without signing in','社群留言依時間倒序，無需登入即可匿名查看全部歷史真實公開留言'],
 ['message.community.refresh','刷新社区','Refresh','重新整理'],
+['message.community.noLogin','无需登录、无需 token，直接进入即可查看全部社区留言','No sign-in or token needed — browse all community messages right away','無需登入、無須 token，直接進入即可查看全部社群留言'],
 ['message.community.loading','正在加载社区留言…','Loading community messages…','正在載入社群留言…'],
 ['message.community.empty','暂无社区留言','No community messages yet','暫無社群留言'],
 ['message.community.fail','网络失败，仅显示本机真实数据','Network error — showing only real local data','網路失敗，僅顯示本機真實資料'],
 ['message.community.rateLimit','API 限流（每小时 60 次），稍后再试','API rate limit (60/hour) — try again later','API 限流（每小時 60 次），稍後再試'],
-['message.community.noToken','未填 token 可公开阅读；填 GitHub token 可在游戏内发贴与点赞','Read publicly without a token; add a GitHub token to post and like in-game','未填 token 可公開閱讀；填 GitHub token 可在遊戲內發貼與點讚'],
+['message.community.noToken','无需登录即可公开阅读；登录 GitHub 后可发帖与点赞','Browse publicly with no sign-in; sign in to GitHub to post and like','無需登入即可公開閱讀；登入 GitHub 後可發帖與點讚'],
 ['message.community.tokenPh','可选：GitHub 一次性 token（仅存本机）','Optional: GitHub token (local only)','選填：GitHub 一次性 token（僅存本機）'],
 ['message.community.tokenSave','保存 token','Save token','儲存 token'],
 ['message.community.tokenTip','token 仅保存在本机浏览器，不会上传或显示；请只授予 public_repo 最小权限','Token stays in this browser only, never uploaded or shown; grant public_repo scope only','token 僅保存在本機瀏覽器，不會上傳或顯示；請只授予 public_repo 最小權限'],
 ['message.community.post','发到社区','Post to Community','發到社群'],
 ['message.community.posted','已发到社区','Posted to community','已發到社群'],
-['message.community.openBrowser','已打开 GitHub 预填页面，登录后提交即可','Opened prefilled GitHub page — sign in to submit','已開啟 GitHub 預填頁面，登入後提交即可'],
+['message.community.openBrowser','已打开 GitHub 预填页面，登录后提交即可（无需填写 token）','Opened prefilled GitHub page — sign in to submit (no token needed)','已開啟 GitHub 預填頁面，登入後提交即可（無須填寫 token）'],
 ['message.community.privateTip','私密留言不会发到社区','Private messages are never posted to the community','私密留言不會發到社群'],
-['message.community.likeNeedToken','需 token 才能游戏内点赞，将打开 GitHub 页面','A token is needed to like in-game — opening GitHub','需 token 才能遊戲內點讚，將開啟 GitHub 頁面'],
+['message.community.likeNeedToken','将打开 GitHub 页面，登录后即可点赞（无需填写 token）','Opening GitHub — sign in to like (no token needed)','將開啟 GitHub 頁面，登入後即可點讚（無須填寫 token）'],
 ['message.community.likeOk','已点赞','Liked','已點讚'],
 ['message.community.likeFail','点赞失败，请稍后再试','Could not like — try again later','點讚失敗，請稍後再試'],
 ];
@@ -11529,19 +11527,18 @@ document.querySelectorAll('#msgTabs .msg-tab').forEach(el=>el.classList.toggle('
 document.querySelectorAll('#msgSubtabs .msg-subtab').forEach(el=>el.classList.toggle('sel',el.getAttribute('data-msg-list')===_msgList));
 document.querySelectorAll('#msgVis .msg-vis-btn').forEach(el=>el.classList.toggle('sel',el.getAttribute('data-vis')===_msgVis));
 const isComm=_msgList==='community';
-note.textContent=t(isComm?'message.community.note':(_msgList==='mine'?'message.note.mine':'message.note.others'));
+note.textContent=t(isComm?'message.community.note':'message.note.mine');
 const cbar=$('msgCommunityBar'), stTip=$('msStatusTip');
 if(cbar) cbar.classList.toggle('hidden',!isComm);
 if(stTip){
 stTip.textContent=isComm?(_msLoading?t('message.community.loading'):
 _msStatus==='rateLimit'?t('message.community.rateLimit'):
-_msStatus==='fail'?t('message.community.fail'):
-msGetToken()?'':t('message.community.noToken')):'';
+_msStatus==='fail'?t('message.community.fail'):''):'';
 }
 const commRow=$('msgToCommunityRow');
 if(commRow) commRow.classList.toggle('hidden',!_msPending||isComm||_msgTab!=='view');
 if(_msgTab!=='view'){ list.innerHTML=''; return; }
-const rows=isComm?(_msIssues||[]):(_msgList==='mine'?myMessages():todayMessages());
+const rows=isComm?(_msIssues||[]):myMessages();
 list.innerHTML='';
 const d=Save.data||{}, myLv=levelOf(levelScoreOf(d)), myId=myLikerId(), lvHtml=v=>(v===null||v===undefined||v==='')?'—':('Lv.'+escapeHtml(v));
 rows.forEach(m=>{
@@ -11611,14 +11608,13 @@ $('rankEntry').onclick=openRankPanel;
 $('rankClose').onclick=closeRankPanel;
 $('messageEntry').onclick=openMessagePanel;
 $('messageClose').onclick=closeMessagePanel;
-$('msgTabs').onclick=e=>{ const b=e.target.closest('[data-msg-tab]'); if(!b) return; _msgTab=b.getAttribute('data-msg-tab'); if(_msgTab==='view'&&_msgList==='others') _msgList='mine'; if(_msgTab==='post'){ const tip=$('msgPostMsg'); if(tip) tip.textContent=''; } renderMessagePanel(); };
+$('msgTabs').onclick=e=>{ const b=e.target.closest('[data-msg-tab]'); if(!b) return; _msgTab=b.getAttribute('data-msg-tab'); if(_msgTab==='post'){ const tip=$('msgPostMsg'); if(tip) tip.textContent=''; } renderMessagePanel(); };
 $('msgSubtabs').onclick=e=>{ const b=e.target.closest('[data-msg-list]'); if(!b) return; _msgList=b.getAttribute('data-msg-list'); if(_msgList==='community') msFetchIssues(false); renderMessagePanel(); };
 $('msgVis').onclick=e=>{ const b=e.target.closest('[data-vis]'); if(!b) return; _msgVis=b.getAttribute('data-vis'); renderMessagePanel(); };
 $('msgInput').addEventListener('input',updateMsgCounter);
 $('msgSubmit').onclick=submitMessage;
 $('msgToCommunity').onclick=msPostCommunity;
 $('msRefreshBtn').onclick=()=>msFetchIssues(true);
-$('msTokenSaveBtn').onclick=()=>{ const el=$('msTokenInput'); if(el){ msSetToken(el.value.trim()); el.value=''; } renderMessagePanel(); };
 $('msgList').onclick=e=>{
 const tog=e.target.closest('[data-like-toggle]');
 if(tog){ if(!tog.disabled){ const v=tog.getAttribute('data-like-toggle'); if(v.indexOf('gh:')===0) toggleCommunityLike(Number(v.slice(3))); else toggleMessageLike(v); } return; }
